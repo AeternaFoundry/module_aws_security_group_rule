@@ -15,6 +15,8 @@ Optional:
     - region
     - self
     - source_security_group_id
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -30,6 +32,9 @@ EOT
     region                   = optional(string)
     self                     = optional(bool)
     source_security_group_id = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
   # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

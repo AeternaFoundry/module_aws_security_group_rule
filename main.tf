@@ -13,5 +13,12 @@ resource "aws_security_group_rule" "security_group_rules" {
   region                   = each.value.region
   self                     = each.value.self
   source_security_group_id = each.value.source_security_group_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
